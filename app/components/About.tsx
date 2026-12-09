@@ -52,7 +52,7 @@ export default function About() {
         {/* CTA */}
         <div className="mt-10">
           <RoundedButton disabled>
-            Registration now
+            Registration opening soon
           </RoundedButton>
         </div>
 
