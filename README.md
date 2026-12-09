@@ -20,6 +20,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Team data and images
+
+The team roster is stored in `data/team.ts`. Update each member's `name`,
+`role`, `department`, and `imageUrl` there. Use a direct HTTPS image URL for
+`imageUrl`; leave it empty to show initials until a photo is available. Remote
+Cloudinary photos are allowed through the Next.js image configuration.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

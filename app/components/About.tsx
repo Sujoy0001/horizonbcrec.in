@@ -15,7 +15,7 @@ export default function About() {
 
         {/* Section label */}
         <div className="mb-6 flex items-center gap-3">
-          <span className="h-[2px] w-10 bg-primary" />
+          <span className="h-0.5 w-10 bg-primary" />
           <p className="font-black text-3xl font-bold uppercase tracking-[0.3em] text-primary">
             Discover Horizon 2027
           </p>

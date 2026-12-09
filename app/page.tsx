@@ -1,6 +1,7 @@
 import Image from "next/image";
 import About from "@/app/components/About";
 import Header from "@/app/components/Header";
+import Team from "@/app/components/Team"
 
 export default function Home() {
   return (
@@ -47,7 +48,8 @@ export default function Home() {
       </section>
 
       <About />
-
+      <Team />
+      
     </main>
   );
 }
