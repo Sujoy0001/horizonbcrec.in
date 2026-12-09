@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Momo_Signature, Black_Ops_One, Bitcount_Grid_Double } from "next/font/google";
+import { Baloo_2, Geist_Mono, Momo_Signature, Black_Ops_One, Bitcount_Grid_Double } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const geistBaloo = Baloo_2({
+  variable: "--font-baloo",
   subsets: ["latin"],
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${geistMomo.variable} ${blackOps.variable} ${bitcount.variable} h-full antialiased`}
+      className={`${geistBaloo.variable} ${geistMono.variable} ${geistMomo.variable} ${blackOps.variable} ${bitcount.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

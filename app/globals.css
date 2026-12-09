@@ -3,6 +3,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #510424;
+  --secondary: #dc2626e6;
+  --yellow: #fcd34d; 
+  --amber: #451a03;
 }
 
 @theme inline {
@@ -13,9 +17,13 @@
   --font-momo: var(--font-geist-momo);
   --font-black: var(--font-black-ops);
   --font-bit: var(--font-bitcount);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-yellow: var(--yellow);
+  --color-amber: var(--amber);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
@@ -25,7 +33,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-baloo);
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
