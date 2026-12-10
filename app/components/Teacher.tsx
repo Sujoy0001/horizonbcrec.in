@@ -10,42 +10,42 @@ const teacherImage =
 
 const teachers = [
   {
-    name: "Prof. Sanjay S. Pawar",
+    name: "Prof. (Dr. ) Arindam Mondal",
     role: "Principal",
     department: "Dr. B. C. Roy Engineering College",
-    image: teacherImage,
+    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912498/Arindam_Mondal_bmtwek.jpg",
     message:
-      "It's a great pleasure to welcome you for the Annual Tech Fest HORIZON 2K26. For an Engineering College, Technical Festival is like a real festive season for the students and faculties to celebrate. This is also an opportunity to showcase the talent each student have, which may not reflect in the grade scores.\n\nMy best wishes to all and enjoy the festival.\n\nBest regards,",
+      "It's a great pleasure to welcome you for the Annual Tech Fest HORIZON 2k27. For an Engineering College, Technical Festival is like a real festive season for the students and faculties to celebrate. This is also an opportunity to showcase the talent each student have, which may not reflect in the grade scores.\n\nMy best wishes to all and enjoy the festival.\n\nBest regards,",
     featured: true,
     isLetter: true,
   },
   {
     name: "Dr. Anirban Chattopadhyay",
-    role: "Convener — Horizon 2k26",
+    role: "Convener — Horizon 2k27",
     department: "Faculty Coordinator",
-    image: teacherImage,
+    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912297/Anirban_etq6vs.jpg",
     message:
-      "It gives me immense pleasure to welcome you to Horizon 2k26, our annual tech fest that celebrates innovation, creativity, and technical excellence. I encourage all participants to explore, compete, and collaborate as we shape ideas that define the future.",
+      "It gives me immense pleasure to welcome you to Horizon 2k27, our annual tech fest that celebrates innovation, creativity, and technical excellence. I encourage all participants to explore, compete, and collaborate as we shape ideas that define the future.",
     featured: false,
     isLetter: false,
   },
   {
-    name: "Update Joint Convener Name",
-    role: "Joint Convener",
+    name: "Biswajit Mondal",
+    role: "Joint Convener - Horizon 2k27",
     department: "Faculty Coordinator",
-    image: teacherImage,
+    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/jc_utsa3r.jpg",
     message:
-      "A platform to challenge intellect, showcase talent, and foster teamwork across diverse domains of technology. Wishing everyone an exciting and rewarding experience.",
+      "Horizon 2k27 is a platform to challenge intellect, showcase talent, and foster teamwork across diverse domains of technology. I wish all participants a rewarding experience filled with learning, innovation, and success.",
     featured: false,
     isLetter: false,
   },
   {
-    name: "Update Treasurer Name",
-    role: "Treasurer",
+    name: "AMIT KOTAL",
+    role: "Treasurer Horizon 2k27",
     department: "Faculty Coordinator",
-    image: teacherImage,
+    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/amitkotal_zmpb4k.jpg",
     message:
-      "HORIZON 2k26 celebrates innovation, creativity, and technical excellence. Together, let us make this festival an impactful and unforgettable experience.",
+      "As the Treasurer of Horizon Tech Fest, I am proud to support a platform that celebrates innovation, creativity, and technical excellence. Horizon brings together passionate minds to learn, compete, and collaborate while ensuring every resource is utilized to deliver a memorable and impactful experience for all participants.",
     featured: false,
     isLetter: false,
   },
@@ -189,13 +189,13 @@ export default function Teacher() {
               >
                 {/* Profile */}
                 <div className="mb-6 flex items-center gap-4 sm:gap-5">
-                  <div className="relative h-30 w-30 shrink-0 overflow-hidden rounded-full ring-2 ring-black/5 sm:h-24 sm:w-24">
+                  <div className="relative h-30 w-30 shrink-0 overflow-hidden rounded-full lg:rounded-md ring-2 ring-black/5 sm:h-28 sm:w-28">
                     <Image
                       src={member.image}
                       alt={member.name}
                       fill
                       sizes="102px"
-                      className="object-cover border-4 border-white rounded-full transition-transform duration-500 group-hover:scale-110"
+                      className="object-cover border-4 border-white rounded-full lg:rounded-md transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
 
@@ -221,7 +221,7 @@ export default function Teacher() {
                   className={`flex-1 text-[13px] leading-relaxed sm:text-sm ${
                     member.featured
                       ? "text-primary-foreground/90"
-                      : "text-neutral-700"
+                      : "text-neutral-900"
                   }`}
                 >
                   {member.isLetter ? (
@@ -243,7 +243,7 @@ export default function Teacher() {
                       </p>
                     </div>
                   ) : (
-                    <p>{member.message}</p>
+                    <p className="text-[16px]">{member.message}</p>
                   )}
                 </div>
               </article>

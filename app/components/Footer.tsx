@@ -6,8 +6,8 @@ export default function Footer() {
       <div className="flex items-end justify-start">
         <p className="font-mono text-sm text-gray-200/70">
           <span>
-            © {new Date().getFullYear()} TechFest BCREC. All Rights Reserved.
-            Organized by Mayank Manohar & Sujoy Garai.
+            © 2027 TechFest BCREC. All Rights Reserved. <br />
+            - Designed & Maintained by Mayank Manohar & Sujoy Garai.
         </span>
         </p>
       </div>
