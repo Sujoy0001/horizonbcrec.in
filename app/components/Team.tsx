@@ -55,8 +55,12 @@ export default function Team() {
   return (
     <section
       id="team"
-      className="sticky top-0 z-40 min-h-screen overflow-hidden bg-background px-5 py-12 sm:px-10 md:px-16 rounded-t-4xl"
+      className="sticky -top-40 z-40 min-h-screen overflow-hidden bg-background px-5 py-6 sm:px-10 md:px-16 rounded-t-4xl"
     >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.25] [background-image:linear-gradient(to_right,black_1px,transparent_1px),linear-gradient(to_bottom,black_1px,transparent_1px)] [background-size:50px_50px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+      />
       <div className="relative z-10 mx-auto max-w-7xl">
 
         <div className="mb-12 text-center">
@@ -77,7 +81,7 @@ export default function Team() {
         <div
           ref={sliderRef}
           onScroll={handleScroll}
-          className="grid auto-cols-[85%] grid-flow-col gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-8 pt-2 sm:auto-cols-[48%] lg:auto-cols-[calc(33.333%-16px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="grid auto-cols-[85%] grid-flow-col gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-8 pt-2 px-2 sm:auto-cols-[48%] lg:auto-cols-[calc(33.333%-16px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {teamMembers.map((member) => (
             <article

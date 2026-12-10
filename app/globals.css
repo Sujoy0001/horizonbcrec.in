@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #ffff;
   --foreground: #171717;
   --primary: #510424;
   --secondary: #dc2626e6;
@@ -12,7 +12,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-baloo: var(--font-geist-baloo);
   --font-mono: var(--font-geist-mono);
   --font-momo: var(--font-geist-momo);
   --font-black: var(--font-black-ops);

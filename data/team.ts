@@ -29,4 +29,11 @@ export const teamMembers: TeamMember[] = [
     department: "AI/ML",
     imageUrl: "",
   },
+  {
+    id: "rahul-pal2",
+    name: "Bot User",
+    role: "Web Developer",
+    department: "AI/ML",
+    imageUrl: "",
+  },
 ];
