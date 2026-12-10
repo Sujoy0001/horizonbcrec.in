@@ -11,7 +11,7 @@ export default function Home() {
     <main className="relative w-full overflow-x-clip">
 
       {/* HERO - STAYS PINNED */}
-      <section className="sticky top-0 z-0 flex min-h-screen w-full flex-col overflow-hidden">
+      <section className="sticky top-0 z-0 flex min-h-[90vh] md:min-h-screen w-full flex-col overflow-hidden">
 
         <Header />
 
