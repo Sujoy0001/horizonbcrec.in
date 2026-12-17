@@ -66,7 +66,7 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="sticky -top-200 md:-top-20 lg:top-0 z-10 flex min-h-screen flex-col justify-center overflow-visible  bg-zinc-900 px-5 py-12 text-white sm:px-8 md:px-12 lg:px-16 lg:py-10"
+      className="relative z-30 flex min-h-screen flex-col justify-center overflow-hidden bg-zinc-900 px-5 py-14 text-white sm:px-8 sm:py-16 md:px-12 lg:sticky lg:top-0 lg:px-16 lg:py-10"
     >
 
       {/* Heading */}

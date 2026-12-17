@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Baloo_2, Geist_Mono, Momo_Signature, Black_Ops_One, Bitcount_Grid_Double } from "next/font/google";
 import "./globals.css";
 import Footer from "@/app/components/Footer";
+import Header from "@/app/components/Header";
 
 const geistBaloo = Baloo_2({
   variable: "--font-baloo",
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistBaloo.variable} ${geistMono.variable} ${geistMomo.variable} ${blackOps.variable} ${bitcount.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Header />
         {children}
           <Footer />
       </body>

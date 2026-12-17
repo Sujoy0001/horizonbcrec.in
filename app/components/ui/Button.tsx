@@ -4,8 +4,15 @@ import type { MouseEventHandler, ReactNode } from "react";
 type ButtonProps = {
   children: ReactNode;
   href?: string;
+  external?: boolean;
   disabled?: boolean;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
+  active?: boolean;
+  size?: "default" | "sm";
+  className?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  ariaLabel?: string;
+  onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
 };
 
 type ActionButtonProps = ButtonProps & {
@@ -16,16 +23,35 @@ function ActionButton({
   variant,
   children,
   href,
+  external = false,
   disabled = false,
+  active = false,
+  size = "default",
+  className: extraClassName = "",
+  ariaExpanded,
+  ariaControls,
+  ariaLabel,
   onClick,
 }: ActionButtonProps) {
   const shape = variant === "rounded" ? "rounded-full" : "rounded-none";
+  const sizeClasses =
+    size === "sm"
+      ? "min-h-9 px-3.5 py-1.5 text-xs md:min-h-10 md:px-4 md:py-2 lg:min-h-11 lg:px-5 lg:text-sm"
+      : "min-h-12 px-6 py-3 text-sm";
+  const colorClasses = active
+    ? "bg-primary text-yellow"
+    : "bg-secondary text-white hover:bg-primary";
   const isDisabled = disabled || (!href && !onClick);
-  const className = `inline-flex min-h-12 items-center justify-center border-2 border-primary bg-secondary px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:hover:translate-y-0 ${shape}`;
+  const className = `inline-flex items-center justify-center whitespace-nowrap border-2 border-primary font-bold uppercase tracking-[0.12em] transition-colors hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:hover:translate-y-0 ${sizeClasses} ${colorClasses} ${shape} ${extraClassName}`.trim();
 
   if (isDisabled) {
     return (
-      <button type="button" disabled className={className}>
+      <button
+        type="button"
+        disabled
+        aria-label={ariaLabel}
+        className={className}
+      >
         {children}
       </button>
     );
@@ -33,7 +59,13 @@ function ActionButton({
 
   if (href?.startsWith("/")) {
     return (
-      <Link href={href} className={className}>
+      <Link
+        href={href}
+        onClick={onClick}
+        aria-current={active ? "page" : undefined}
+        aria-label={ariaLabel}
+        className={className}
+      >
         {children}
       </Link>
     );
@@ -41,14 +73,28 @@ function ActionButton({
 
   if (href) {
     return (
-      <a href={href} className={className}>
+      <a
+        href={href}
+        onClick={onClick}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        aria-label={ariaLabel}
+        className={className}
+      >
         {children}
       </a>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className={className}>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
+      aria-label={ariaLabel}
+      className={className}
+    >
       {children}
     </button>
   );

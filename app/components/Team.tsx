@@ -55,7 +55,7 @@ export default function Team() {
   return (
     <section
       id="team"
-      className="sticky -top-40 z-40 min-h-screen overflow-hidden bg-background px-5 py-6 sm:px-10 md:px-16 rounded-t-4xl"
+      className="relative z-40 min-h-screen overflow-hidden rounded-t-4xl bg-white px-5 py-14 text-neutral-900 sm:px-10 sm:py-16 md:px-16 lg:sticky lg:top-0 lg:py-20"
     >
       <div
         aria-hidden

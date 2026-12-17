@@ -1,19 +1,25 @@
-
 "use client";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown } from "lucide-react";
 
-const teacherImage =
-  "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796810315/SUJOYGARAI._oqlutt.jpg";
+type TeacherProfile = {
+  name: string;
+  role: string;
+  department: string;
+  image: string;
+  message: string;
+  featured: boolean;
+  isLetter: boolean;
+};
 
-const teachers = [
+const teachers: TeacherProfile[] = [
   {
     name: "Prof. (Dr. ) Arindam Mondal",
     role: "Principal",
     department: "Dr. B. C. Roy Engineering College",
-    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912498/Arindam_Mondal_bmtwek.jpg",
+    image:
+      "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912498/Arindam_Mondal_bmtwek.jpg",
     message:
       "It's a great pleasure to welcome you for the Annual Tech Fest HORIZON 2k27. For an Engineering College, Technical Festival is like a real festive season for the students and faculties to celebrate. This is also an opportunity to showcase the talent each student have, which may not reflect in the grade scores.\n\nMy best wishes to all and enjoy the festival.\n\nBest regards,",
     featured: true,
@@ -23,7 +29,8 @@ const teachers = [
     name: "Dr. Anirban Chattopadhyay",
     role: "Convener — Horizon 2k27",
     department: "Faculty Coordinator",
-    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912297/Anirban_etq6vs.jpg",
+    image:
+      "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912297/Anirban_etq6vs.jpg",
     message:
       "It gives me immense pleasure to welcome you to Horizon 2k27, our annual tech fest that celebrates innovation, creativity, and technical excellence. I encourage all participants to explore, compete, and collaborate as we shape ideas that define the future.",
     featured: false,
@@ -33,7 +40,8 @@ const teachers = [
     name: "Biswajit Mondal",
     role: "Joint Convener - Horizon 2k27",
     department: "Faculty Coordinator",
-    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/jc_utsa3r.jpg",
+    image:
+      "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/jc_utsa3r.jpg",
     message:
       "Horizon 2k27 is a platform to challenge intellect, showcase talent, and foster teamwork across diverse domains of technology. I wish all participants a rewarding experience filled with learning, innovation, and success.",
     featured: false,
@@ -43,7 +51,8 @@ const teachers = [
     name: "AMIT KOTAL",
     role: "Treasurer Horizon 2k27",
     department: "Faculty Coordinator",
-    image: "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/amitkotal_zmpb4k.jpg",
+    image:
+      "https://res.cloudinary.com/dkz8ihu88/image/upload/v1796912296/amitkotal_zmpb4k.jpg",
     message:
       "As the Treasurer of Horizon Tech Fest, I am proud to support a platform that celebrates innovation, creativity, and technical excellence. Horizon brings together passionate minds to learn, compete, and collaborate while ensuring every resource is utilized to deliver a memorable and impactful experience for all participants.",
     featured: false,
@@ -66,65 +75,41 @@ export default function Teacher() {
 
     const update = () => {
       const firstCard = track.querySelector<HTMLElement>("article");
-      const lastCard = track.querySelector<HTMLElement>(
-        "article:last-child"
-      );
+      const lastCard = track.querySelector<HTMLElement>("article:last-child");
 
       if (!firstCard || !lastCard) return;
 
       const sectionRect = section.getBoundingClientRect();
-
-      // Actual scroll progress through this section
       const totalScroll = section.offsetHeight - window.innerHeight;
-
-      const scrolled = Math.min(
-        Math.max(-sectionRect.top, 0),
-        totalScroll
-      );
-
-      const progress =
-        totalScroll > 0 ? scrolled / totalScroll : 0;
+      const scrolled = Math.min(Math.max(-sectionRect.top, 0), totalScroll);
+      const progress = totalScroll > 0 ? scrolled / totalScroll : 0;
 
       const viewportWidth = window.innerWidth;
-
       const firstWidth = firstCard.offsetWidth;
       const lastWidth = lastCard.offsetWidth;
 
-      const styles = window.getComputedStyle(track);
-      const gap = parseFloat(styles.columnGap) || 0;
-
-      // Center the first card
       const startX = (viewportWidth - firstWidth) / 2;
-
-      // Center the final card
       const trackWidth = track.scrollWidth;
-      const endX = viewportWidth - trackWidth -
-        (viewportWidth - lastWidth) / 2;
+      const endX =
+        viewportWidth - trackWidth - (viewportWidth - lastWidth) / 2;
 
-      const x = startX + (endX - startX) * progress;
-
-      setTranslateX(x);
+      setTranslateX(startX + (endX - startX) * progress);
       rafId = 0;
     };
 
     const onScroll = () => {
       if (rafId) return;
-
       rafId = requestAnimationFrame(update);
     };
 
     update();
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -134,46 +119,48 @@ export default function Teacher() {
       ref={sectionRef}
       id="faculty"
       aria-labelledby="faculty-heading"
-      className="relative z-30 bg-background text-white rounded-t-4xl"
+      className="relative z-30 rounded-t-4xl bg-white text-neutral-900"
       style={{
-        height: `${teachers.length * 110 + 100}vh`,
+        height: `${teachers.length * 100 + 80}vh`,
       }}
     >
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden bg-background rounded-t-4xl">
-
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,yellow_1px,transparent_1px),linear-gradient(to_bottom,yellow_1px,transparent_1px)] [background-size:50px_50px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_95%)]"
-      />
+        className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden rounded-t-4xl bg-white bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/about-bg.png')",
+        }}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-white/60"
+        />
 
         {/* Header */}
-        <header className="relative z-10 shrink-0 px-5 pb-6 pt-16 sm:px-10 md:px-16">
-          <div className="mb-4 flex items-center gap-3">
+        <header className="relative z-10 shrink-0 px-5 pb-3 pt-20 sm:px-10 sm:pb-4 sm:pt-24 md:px-16 md:pt-28">
+          <div className="mb-3 flex items-center gap-3">
             <span className="relative flex h-2 w-2 rounded-full bg-yellow">
               <span className="absolute h-full w-full animate-ping rounded-full bg-primary opacity-75" />
             </span>
-
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.4em] text-primary">
-              Guidance & Leadership
+              Guidance &amp; Leadership
             </span>
           </div>
 
           <h2
             id="faculty-heading"
-            className="text-[clamp(2rem,5vw,4rem)] font-black text-primary leading-[0.9] tracking-tighter"
+            className="font-black text-[clamp(2rem,5vw,4rem)] leading-[0.9] tracking-tighter text-primary"
           >
             THE MINDS{" "}
-            <span className="text-yellow">BEHIND</span>{" "}
-            <span className="text-secondary">THE FESTIVAL</span>
-            <span className="text-secondary"> .</span>
+            <span className="text-amber">BEHIND</span>{" "}
+            <span className="text-secondary">THE FESTIVAL.</span>
           </h2>
         </header>
 
         {/* Horizontal cards */}
-        <div className="relative flex min-h-0 flex-1 items-center overflow-hidden">
+        <div className="relative z-10 flex min-h-0 flex-1 items-center overflow-hidden">
           <div
             ref={trackRef}
-            className="flex w-max items-center gap-6 will-change-transform sm:gap-10"
+            className="flex w-max items-stretch gap-6 will-change-transform sm:gap-8"
             style={{
               transform: `translate3d(${translateX}px, 0, 0)`,
             }}
@@ -181,34 +168,40 @@ export default function Teacher() {
             {teachers.map((member) => (
               <article
                 key={member.role}
-                className={`group flex w-[90vw] min-h-100 shrink-0 flex-col rounded-3xl p-6 sm:w-[70vw] md:w-[55vw] lg:w-[42vw] xl:w-[34vw] sm:p-8 ${
+                className={`group flex w-[86vw] shrink-0 flex-col rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:w-[62vw] sm:p-7 md:w-[48vw] lg:w-[38vw] xl:w-[31vw] ${
                   member.featured
-                    ? "bg-amber/90 text-primary-foreground shadow-[0_0_50px_-12px_rgba(59,130,246,0.3)] ring-1 ring-primary/50"
-                    : "bg-white text-neutral-900 shadow-2xl shadow-black/50 ring-1 ring-white/10"
+                    ? "bg-amber text-white shadow-xl shadow-black/20"
+                    : "border border-[#e8dfd2] bg-white text-neutral-900 shadow-lg shadow-black/10"
                 }`}
               >
                 {/* Profile */}
-                <div className="mb-6 flex items-center gap-4 sm:gap-5">
-                  <div className="relative h-30 w-30 shrink-0 overflow-hidden rounded-full lg:rounded-md ring-2 ring-black/5 sm:h-28 sm:w-28">
+                <div className="flex items-center gap-4">
+                  <div
+                    className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 sm:h-22 sm:w-22 ${
+                      member.featured ? "ring-yellow" : "ring-[#e8dfd2]"
+                    }`}
+                  >
                     <Image
                       src={member.image}
                       alt={member.name}
                       fill
-                      sizes="102px"
-                      className="object-cover border-4 border-white rounded-full lg:rounded-md transition-transform duration-500 group-hover:scale-110"
+                      sizes="88px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
-                  <div>
-                    <h3 className="text-xl font-extrabold tracking-tight sm:text-3xl">
+                  <div className="min-w-0">
+                    <h3
+                      className={`text-lg font-extrabold leading-snug tracking-tight sm:text-xl ${
+                        member.featured ? "text-white" : "text-primary"
+                      }`}
+                    >
                       {member.name}
                     </h3>
 
                     <p
-                      className={`mt-1 text-base font-semibold ${
-                        member.featured
-                          ? "text-primary-foreground/80"
-                          : "text-blue-600"
+                      className={`mt-1 font-mono text-xs font-bold uppercase tracking-wider ${
+                        member.featured ? "text-yellow" : "text-secondary"
                       }`}
                     >
                       {member.role}
@@ -216,34 +209,32 @@ export default function Teacher() {
                   </div>
                 </div>
 
-                {/* Message */}
+                {/* Divider + Message */}
                 <div
-                  className={`flex-1 text-[13px] leading-relaxed sm:text-sm ${
+                  className={`mt-4 max-h-[48dvh] flex-1 overflow-y-auto border-t pt-4 text-xs leading-relaxed sm:mt-5 sm:max-h-none sm:text-[15px] ${
                     member.featured
-                      ? "text-primary-foreground/90"
-                      : "text-neutral-900"
+                      ? "border-white/15 text-white/90"
+                      : "border-[#e8dfd2] text-neutral-700"
                   }`}
                 >
                   {member.isLetter ? (
                     <div>
-                      {member.message
-                        .split("\n\n")
-                        .map((paragraph, i) => (
-                          <p key={i} className="mb-3 last:mb-0">
-                            {paragraph}
-                          </p>
-                        ))}
+                      {member.message.split("\n\n").map((paragraph, i) => (
+                        <p key={i} className="mb-2.5 last:mb-0">
+                          {paragraph}
+                        </p>
+                      ))}
 
-                      <p className="mt-4 font-bold text-base">
+                      <p className="mt-4 text-sm font-bold text-white">
                         {member.name}
                         <br />
-                        <span className="text-md font-normal opacity-70">
+                        <span className="text-xs font-normal text-white/75">
                           {member.role}, {member.department}
                         </span>
                       </p>
                     </div>
                   ) : (
-                    <p className="text-[16px]">{member.message}</p>
+                    <p>{member.message}</p>
                   )}
                 </div>
               </article>
